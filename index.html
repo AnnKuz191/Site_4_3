@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Хоукинс: последняя улика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <section id="menu" class="screen active">
+    <div class="menu-inner">
+      <p class="hero-pre">STRANGER THINGS</p>
+      <h1 class="hero-title">Хоукинс</h1>
+      <p class="hero-sub">Последняя улика · новелла с поиском</p>
+
+      <div class="menu-buttons">
+        <button id="btn-new" class="neon-btn">Новая игра</button>
+        <button id="btn-continue" class="neon-btn" disabled>Продолжить</button>
+        <button id="btn-gallery" class="neon-btn">Галерея</button>
+        <button id="btn-characters" class="neon-btn" disabled>Персонажи 🔒</button>
+        <button id="btn-records" class="neon-btn">Рекорды</button>
+      </div>
+
+      <p class="hint">Клик / Space — далее · P / Esc — пауза · Ищи улики кликом по сцене</p>
+    </div>
+  </section>
+
+  <section id="game-screen" class="screen">
+    <header class="hud">
+      <div class="hud-item">Симпатия: <span id="affection">0</span></div>
+      <div class="hud-item">Улики: <span id="clues">0</span>/3</div>
+      <div class="hud-item">Рекорд: <span id="record">—</span></div>
+      <div class="hud-item" id="status">Готов?</div>
+    </header>
+
+    <div id="scene" class="scene">
+      <div class="bg-container" id="bg-container">
+        <div class="bg-layer" id="bg-layer-1"></div>
+        <div class="bg-layer" id="bg-layer-2"></div>
+      </div>
+      <div class="bg-overlay"></div>
+      <canvas id="hunt-canvas" class="hunt-canvas hidden"></canvas>
+      <div id="sprite" class="sprite hidden"></div>
+      
+      <div id="dialogue" class="dialogue">
+        <div id="speaker" class="speaker"></div>
+        <div id="text" class="text"></div>
+        <div id="choices" class="choices hidden"></div>
+      </div>
+      <div id="markers" class="markers"></div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-pause" class="neon-btn" disabled>Пауза</button>
+      <button id="btn-restart" class="neon-btn">Заново</button>
+      <button id="btn-menu" class="neon-btn">В меню</button>
+    </div>
+
+    <div class="touch-controls">
+      <button class="touch-btn" id="touch-next">Далее</button>
+    </div>
+  </section>
+
+  <div id="gallery-overlay" class="overlay hidden">
+    <div class="overlay-box wide">
+      <h2>Галерея</h2>
+      <p class="gallery-sub">Все фоны и концовки</p>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <button id="btn-close-gallery" class="neon-btn">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="characters-overlay" class="overlay hidden">
+    <div class="overlay-box wide">
+      <h2>Персонажи</h2>
+      <p class="gallery-sub">Открываются по мере прохождения</p>
+      <div class="characters-grid" id="characters-grid"></div>
+      <button id="btn-close-characters" class="neon-btn">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="records-overlay" class="overlay hidden">
+    <div class="overlay-box wide">
+      <h2>Рекорды</h2>
+      <p>Лучшая концовка: <span id="best-ending">—</span></p>
+      <p>Макс. симпатия: <span id="best-affection">—</span></p>
+      <p>Лучший поиск (улик): <span id="best-hunt">—</span></p>
+      <button id="btn-close-records" class="neon-btn">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="ending-overlay" class="ending-overlay hidden">
+    <div class="ending-bg" id="ending-bg"></div>
+    <div class="ending-content">
+      <p class="ending-label">КОНЦОВКА</p>
+      <h2 class="ending-title" id="ending-title">—</h2>
+      <p class="ending-shout" id="ending-shout">—</p>
+      <div class="ending-buttons">
+        <button id="btn-ending-menu" class="neon-btn">В меню</button>
+        <button id="btn-ending-restart" class="neon-btn">Заново</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="death-overlay" class="death-overlay hidden">
+    <div class="death-bg"></div>
+    <div class="death-content">
+      <p class="death-label">ОБНАРУЖЕН</p>
+      <h2 class="death-title">Демогоргон</h2>
+      <p class="death-shout">Он почуял ваш страх</p>
+      <div class="death-buttons">
+        <button id="btn-death-menu" class="neon-btn">В меню</button>
+        <button id="btn-death-restart" class="neon-btn">Заново</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <h2>Пауза</h2>
+      <button id="btn-resume" class="neon-btn">Продолжить</button>
+      <button id="btn-pause-menu" class="neon-btn">В главное меню</button>
+    </div>
+  </div>
+
+  <div id="lightbox-overlay" class="lightbox-overlay hidden">
+    <button class="lightbox-close" id="btn-lightbox-close">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="btn-lightbox-prev">❮</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Просмотр">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="btn-lightbox-next">❯</button>
+    <div class="lightbox-actions">
+      <a id="btn-lightbox-download" class="neon-btn small-btn" download>Скачать</a>
+      <button id="btn-lightbox-share" class="neon-btn small-btn">Поделиться</button>
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
